@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#071b25"><title>RALLY — Online Badminton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header><a class="brand" href="#"><span class="brand-mark">R</span> RALLY<span class="brand-dot">.</span></a><div class="online"><i></i> ONLINE MULTIPLAYER</div></header>
+  <main>
+    <section id="lobby" class="lobby">
+      <div class="eyebrow">THE COURT IS YOURS</div>
+      <h1>OWN THE<br><span>RALLY.</span></h1>
+      <p class="intro">Fast feet. Sharp shots. One court, two players.<br>Challenge someone anywhere in the world.</p>
+      <div class="lobby-card">
+        <label for="playerName">YOUR PLAYER NAME</label>
+        <input id="playerName" maxlength="18" placeholder="Enter your name" value="Player">
+        <button id="createBtn" class="primary">CREATE A ROOM <span>↗</span></button>
+        <div class="or"><span></span> OR JOIN A MATCH <span></span></div>
+        <div class="join-row"><input id="roomCode" maxlength="6" placeholder="ROOM CODE"><button id="joinBtn" class="secondary">JOIN</button></div>
+        <p id="lobbyError" class="error"></p>
+      </div>
+      <div class="how"><div><b>01</b><span>Create a room</span></div><div><b>02</b><span>Share the code</span></div><div><b>03</b><span>Play head-to-head</span></div></div>
+    </section>
+    <section id="waiting" class="waiting hidden">
+      <div class="eyebrow">YOUR COURT IS READY</div><h2>INVITE YOUR<br><span>OPPONENT.</span></h2>
+      <div class="room-box"><small>SHARE THIS ROOM CODE</small><strong id="shownCode">------</strong><button id="copyBtn" class="secondary">COPY CODE</button></div>
+      <div class="players"><div class="player-tile"><div class="avatar">YOU</div><b id="youName">Player</b><small>READY</small></div><div class="vs">VS</div><div class="player-tile"><div class="avatar waiting-avatar">?</div><b id="opponentName">Waiting for player</b><small id="opponentStatus">AWAITING CHALLENGER</small></div></div>
+      <p class="muted">Keep this page open. The match starts automatically when your opponent joins.</p>
+      <button id="backBtn" class="text-btn">← BACK TO LOBBY</button>
+    </section>
+    <section id="game" class="game hidden">
+      <div class="game-top"><div><div class="eyebrow">LIVE MATCH</div><h2>RALLY<span>.</span></h2></div><div class="scoreboard"><div class="score-side"><small id="p0label">PLAYER 1</small><strong id="score0">0</strong></div><div class="score-divider">:</div><div class="score-side"><small id="p1label">PLAYER 2</small><strong id="score1">0</strong></div></div></div>
+      <div class="court-wrap"><canvas id="court" width="1000" height="560"></canvas><div id="toast" class="toast hidden"></div></div>
+      <div class="game-bottom"><div class="connection"><i></i><span>CONNECTED</span></div><div class="controls-copy" id="controlsCopy">A / D MOVE · W JUMP · SPACE HIT · SHIFT SMASH</div><button id="quitBtn" class="text-btn">LEAVE MATCH</button></div>
+      <div class="mobile-controls"><div class="move-controls"><button data-key="left">◀</button><button data-key="right">▶</button></div><div class="action-controls"><button data-key="jump">JUMP</button><button data-key="hit" class="hit-btn">HIT</button><button data-key="smash" class="smash-btn">SMASH</button></div></div>
+    </section>
+    <section id="result" class="result hidden"><div class="eyebrow">MATCH COMPLETE</div><div class="trophy">🏆</div><h2 id="winnerTitle">VICTORY.</h2><p id="resultScore">21 — 18</p><button id="rematchBtn" class="primary">PLAY AGAIN ↗</button><button id="resultLobbyBtn" class="text-btn">BACK TO LOBBY</button></section>
+  </main>
+  <footer><span>RALLY. ONLINE BADMINTON</span><span>BUILT FOR THE LOVE OF THE GAME</span></footer>
+  <script src="/socket.io/socket.io.js"></script><script src="game.js"></script>
+</body></html>
